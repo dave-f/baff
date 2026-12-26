@@ -5,7 +5,7 @@
 ;;; Author: Dave Footitt <dave.footitt@gmail.com>
 ;;; URL: https://github.com/dave-f/baff/
 ;;; Package-Requires: ((emacs "24.3"))
-;;; Version: 1.1
+;;; Version: 1.2
 ;;; Keywords: convenience, usability
 
 ;;; This file is not part of GNU Emacs.
