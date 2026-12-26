@@ -87,6 +87,9 @@
   (dolist (option '(baff-header-function baff-footer-function
                     baff-indent-function baff-bytes-per-line baff-large-file))
     (should (custom-variable-p option))
+    ;; Anonymous functions show up as bytecode in Customize once compiled.
+    (when (string-suffix-p "-function" (symbol-name option))
+      (should (symbolp (default-value option))))
     (should (assq option (get 'baff 'custom-group)))
     (should (widget-apply (widget-convert (get option 'custom-type))
                           :match (default-value option)))))

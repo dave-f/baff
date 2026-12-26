@@ -43,29 +43,37 @@
   "Make a byte array from a file."
   :group 'programming)
 
-(defcustom baff-header-function (lambda (filename contents)
-                                   (insert "#include <array>\n"
-                                           "#include <cstdint>\n\n"
-                                           "// source : " filename "\n"
-                                           "// sha256 : "
-                                           (secure-hash 'sha256 contents)
-                                           "\n\nstd::array<uint8_t,"
-                                           (number-to-string (length contents))
-                                           "> bytes = {\n"))
+(defun baff-default-header (filename contents)
+  "Insert a C++ array header for FILENAME, whose bytes are CONTENTS."
+  (insert "#include <array>\n"
+          "#include <cstdint>\n\n"
+          "// source : " filename "\n"
+          "// sha256 : " (secure-hash 'sha256 contents) "\n\n"
+          "std::array<uint8_t," (number-to-string (length contents)) "> bytes = {\n"))
+
+(defun baff-default-footer (_filename _contents)
+  "Insert the end of a C++ array."
+  (insert "\n};"))
+
+(defun baff-default-indent ()
+  "Insert four spaces."
+  (insert "    "))
+
+(defcustom baff-header-function #'baff-default-header
   "Function to run before any bytes are inserted.
 Called with two arguments, the filename and its contents as a unibyte
 string.  It should insert text into the current buffer."
   :type 'function
   :group 'baff)
 
-(defcustom baff-footer-function (lambda (filename contents) (ignore filename contents) (insert "\n};"))
+(defcustom baff-footer-function #'baff-default-footer
   "Function to run after all bytes have been inserted.
 Called with two arguments, the filename and its contents as a unibyte
 string.  It should insert text into the current buffer."
   :type 'function
   :group 'baff)
 
-(defcustom baff-indent-function (lambda () (insert "    "))
+(defcustom baff-indent-function #'baff-default-indent
   "Function to indent each line."
   :type 'function
   :group 'baff)
